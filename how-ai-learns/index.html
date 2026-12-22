@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>How AI learns</title>
-<meta name="description" content="A three-minute beginner lesson on how AI learns. The learner sorts four emails to teach an AI, watches a simple neural network picture make a guess, catches it making a mistake, then compares AI with the human brain. One action per screen with plain instructions, in stone, black and brick colours. Also: AI basics course, e-learning module, neural network introduction.">
+<meta name="description" content="A short beginner lesson on how AI learns. The learner sorts four emails to teach an AI, watches a simple neural network picture make a guess, catches it making a mistake, then compares AI with the human brain and answers three workplace questions. One action per screen with plain instructions, in stone, black and brick colours. Also: AI basics course, e-learning module, neural network introduction.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -23,6 +23,8 @@ button.main{text-transform:uppercase;background:var(--ink);color:var(--bg)}
 .panel{background:var(--panel);border-radius:6px;padding:clamp(18px,4vw,30px);display:grid;gap:18px}
 .do{border-top:2px solid var(--ink);padding-top:14px}
 .after{display:grid;gap:14px}
+.opts{display:grid;gap:12px}.opts button{text-align:left}
+.fb p b{display:block}.fb .main{justify-self:start}
 .mail{border:1.5px solid var(--line);border-radius:4px;padding:16px}.mail small{display:block;font-size:15px;color:var(--soft)}
 .mail b{font-size:21px;line-height:1.3}
 mark{background:none;color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
@@ -38,14 +40,16 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
 <section id="teach">
  <h1 tabindex="-1">AI learns from examples, a bit like you</h1>
  <p>You learned what a dog is by seeing dogs, not by memorizing rules. AI also learns from examples. Here, you’re the teacher.</p>
+ <p><strong>Your goal:</strong> By the end, you’ll be able to spot when AI needs a human check.</p>
  <div class="panel">
   <div id="sort"><p class="do"><strong>What to do:</strong> Read each email. Select <strong>Junk</strong> or <strong>Keep</strong>. There are four.</p></div>
   <div class="mail" id="m1"></div>
   <div class="row" id="b1"><button data-l="1">Junk</button><button data-l="0">Keep</button></div>
   <p id="f1" aria-live="polite"></p>
+  <div class="after fb" id="w1" tabindex="-1" hidden></div>
   <div class="after" id="a1" tabindex="-1" hidden><h2>What just happened</h2><p>You gave the AI four examples. It noticed which words showed up in each pile:</p>
    <div class="piles"><div><b>Junk</b><span>free</span><span>winner</span></div><div><b>Keep</b><span>meeting</span><span>invoice</span></div></div>
-   <p>You never told it “free means junk.” It picked that up from your examples.</p></div>
+   <p>You never told it “free means junk.” It picked that up from your examples.</p><p id="fix" hidden><strong>We used the corrected answers here.</strong> If a wrong one had stayed in, the AI would have learned that too.</p></div>
  </div>
 </section>
 
@@ -70,7 +74,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
   <div class="mail"><small>From your office manager</small><b>Free parking for staff starts Monday</b></div>
   <p><strong>The AI says:</strong> Junk</p>
   <div class="row" id="b3"><button data-c="0">The AI Is Right</button><button data-c="1">The AI Is Wrong</button></div>
-  <div class="after" id="a3" tabindex="-1" hidden><h2 id="h3"></h2><p>This is a real message from work. But the AI learned that <mark>free</mark> goes with junk, so it called this junk too.</p><p>It followed the pattern. You understood the message. That’s why people still need to check.</p></div>
+  <div class="after" id="a3" tabindex="-1" hidden><h2 id="h3"></h2><p>This is a real message from work. But the AI learned that <mark>free</mark> goes with junk, so it called this junk too.</p><p>It followed the pattern. You understood the message. That’s why people still need to check.</p><div class="after fb" id="w3" hidden></div></div>
  </div>
 </section>
 
@@ -82,6 +86,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
   <div class="mail" id="m4"></div>
   <div class="row" id="b4"><button data-w="0">Brain</button><button data-w="1">AI</button><button data-w="2">Both</button></div>
   <p id="f4" aria-live="polite"></p>
+  <div class="after fb" id="w4" tabindex="-1" hidden></div>
   <div class="after" id="a4" tabindex="-1" hidden><h2>Side by side</h2>
    <table><thead><tr><td></td><th scope="col">Your brain</th><th scope="col">AI</th></tr></thead><tbody>
    <tr><th scope="row">Made of</th><td>Living cells</td><td>Math on computers</td></tr>
@@ -89,6 +94,19 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
    <tr><th scope="row">Needs</th><td>Often just a few examples</td><td>Usually a huge number</td></tr>
    <tr><th scope="row">Good at</th><td>Meaning and judgment</td><td>Speed and volume</td></tr></tbody></table>
    <p>So let AI do the fast sorting. Keep the judgment for yourself.</p></div>
+ </div>
+</section>
+
+<section id="check" hidden>
+ <h1 tabindex="-1">Check what you learned</h1>
+ <p>Three work situations. Use what you just practiced.</p>
+ <div class="panel">
+  <div id="ask"><p class="do"><strong>What to do:</strong> Read each situation. Select the best answer. There are three.</p></div>
+  <div class="mail" id="m5"></div>
+  <div class="opts" id="b5"></div>
+  <p id="f5" aria-live="polite"></p>
+  <div class="after fb" id="w5" tabindex="-1" hidden></div>
+  <div class="after" id="a5" tabindex="-1" hidden></div>
  </div>
 </section>
 
@@ -102,14 +120,34 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),IDS=['teach','guess','catch','brain','recap'];
-const NEXT=['Next: See It Guess','Next: Catch a Mistake','Next: Brain vs. AI','Next: Wrap Up','Start Over'];
+const $=i=>document.getElementById(i),IDS=['teach','guess','catch','brain','check','recap'];
+const NEXT=['Next: See It Guess','Next: Catch a Mistake','Next: Brain vs. AI','Next: Check What You Learned','Next: Wrap Up','Start Over'];
 const E=[['Online store','Claim your free gift card now',1,'Yes, junk. It’s a random giveaway.'],['Your manager','Team meeting moved to 2 pm',0,'Yes, keep. You need that one.'],['Unknown sender','You are our lucky winner',1,'Yes, junk. You never entered anything.'],['A supplier','Your March invoice is attached',0,'Yes, keep. That’s real work.']];
 const Q=[['Uses lots of small, connected parts',2,'Yes, both. Brains use cells. AI uses small math steps.'],['Can learn a new animal from one or two pictures',0,'Yes, your brain. Training an AI usually takes far more.'],['Can be trained on millions of documents',1,'Yes, AI. No person could read that much.'],['Can be wrong and still sound sure',2,'Yes, both. That’s why we check each other, and AI.']];
+const EW=[
+['This one is junk','A free gift card you didn’t ask for is a common trick.','A surprise prize and pressure to act fast.','Don’t open links, and tell IT right away if you already did.'],
+['This one is a keeper','It’s from someone you know, about something you’d expect.','A known sender, a clear detail, and no request for money or passwords.','Check your junk folder and move the email back.'],
+['This one is junk','You can’t win a contest you never entered.','An unknown sender and a prize with no details.','Don’t reply. Report it or delete it.'],
+['This one is a keeper','It’s a routine bill from a company you work with.','A supplier you use and an amount you expected.','If an invoice looks off, call the supplier on a number you already have.']];
+const QW=[
+['The answer is both','Brains and AI both rely on many small connections.','How it’s built, not how well it thinks.','Remember that AI can sound human without understanding you.'],
+['The answer is your brain','Training an AI usually takes far more pictures than you need.','Learning from just a few examples.','If your task is rare or unusual, check the AI’s answer more closely.'],
+['The answer is AI','No person could read millions of documents in a lifetime.','Huge amounts, which point to AI.','Let AI do a first pass, then check the parts that matter.'],
+['The answer is both','People and AI can both be wrong and sound certain.','Confidence with no source behind it.','Check the answer against a source you trust before you act.']];
+const X=[
+['An AI summary of a contract includes no reference material. What do you do first?',['Ask the AI if it’s sure about the summary','Share it now and fix any mistakes later','Check the key points against the contract'],2,'Yes. The contract is the source, so that’s where you check.','Check AI’s work against the source.'],
+['Your company uses AI to sort customer emails. A new product launched this week, and emails about it keep going to the wrong team. What’s the most likely reason?',['The AI is overloaded by the extra emails','The AI hasn’t seen examples like these yet','The AI needs customers to write more clearly'],1,'Yes. It learns from examples, and this product is brand new.','AI struggles with things it hasn’t seen examples of.'],
+['You have 200 customer comments to review by Friday, and your manager wants to know what to fix first. What’s the best way to use AI?',['Let AI group the comments, then you choose what to fix','Let AI group the comments and choose what to fix','Skip AI and read all 200 comments on your own'],0,'Yes. AI handles the volume, and you make the call.','Let AI handle the volume. Keep the decision for yourself.']];
+const XW=[
+['Check it against the contract','Without references, you can’t tell what came from the contract and what the AI got wrong. Asking “are you sure?” just gets you another guess, and sharing it spreads any mistakes.','Dates, dollar amounts, and promises with no page or section number.','Open the contract and check those details before you use or share the summary.'],
+['It hasn’t seen examples like these yet','AI learns from examples, and a new product has few or none.','Mistakes that start right after something changes.','Sort those emails by hand for now, and report the pattern to whoever manages the tool.'],
+['Let AI sort, then you decide','AI is fast at sorting, but it doesn’t know your customers or priorities like you do. Doing it all by hand works, but it uses up time you need for the decision.','Which part of the task is volume, and which part is judgment.','Let AI do the first sort, read a sample to check it, then decide what matters most.']];
+const CW='<p><b>What to look for</b>Who sent it, and whether it fits your workplace.</p><p><b>If this happens to you</b>Move the email back to your inbox and mark it as not junk.</p>';
+const why=(w,b)=>`<h2>${w[0]}</h2><p><b>Why</b>${w[1]}</p><p><b>What to look for</b>${w[2]}</p><p><b>If this happens to you</b>${w[3]}</p><button class="main">${b}</button>`;
 const C=['Nothing has happened yet. Select the button to start.','<strong>1. Find clues.</strong> It picks out words it has seen before: “winner” and “free.”','<strong>2. Compare.</strong> The clues pass through the middle of the network. The links to junk light up, because those words were in your junk pile.','<strong>3. Guess.</strong> The junk side is strongest, so it answers <strong>Junk</strong>. This time it’s right.'];
 const B=['Select for Step 1/3','Select for Step 2/3','Select for Step 3/3','Watch It Again'];
-const zero=()=>({v:3,p:0,n:0,k:0,c:null,q:0});let S=zero(),msg='';
-const done=()=>[S.n>3,S.d||S.k>2,S.c!=null,S.q>3,true][S.p];
+const zero=()=>({v:5,p:0,n:0,k:0,c:null,q:0,w:0,m:{},x:0,t:[]});let S=zero(),msg='';
+const done=()=>[S.n>3,S.d||S.k>2,S.c!=null,S.q>3,S.x>2,true][S.p];
 function net(){const k=S.k,w=['winner','free','meeting'],Y=[40,105,170],A=[70,140],o=[];
  const ln=(a,b,c,d,on)=>o.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(${on?'--red':'--line'})" stroke-width="${on?5:2}"/>`);
  Y.forEach((y,i)=>Y.forEach((z,j)=>ln(92,y,190,z,k>1&&i<2&&j<2)));
@@ -119,24 +157,31 @@ function net(){const k=S.k,w=['winner','free','meeting'],Y=[40,105,170],A=[70,14
  A.forEach((y,i)=>{const on=k>2&&!i;o.push(`<rect x="282" y="${y-22}" width="76" height="44" rx="4" fill="var(${on?'--red':'--panel'})" stroke="var(${on?'--red':'--line'})" stroke-width="2"/><text x="320" y="${y+6}" text-anchor="middle" font-size="18" font-weight="700" fill="var(${on?'--panel':'--soft'})">${i?'Keep':'Junk'}</text>`)});
  $('net').innerHTML=o.join('')}
 function draw(){IDS.forEach((d,i)=>$(d).hidden=i!=S.p);
- $('prog').innerHTML=IDS.map((_,i)=>`<i class="${i<=S.p?'on':''}"></i>`).join('')+`<span>${S.p+1} of 5</span>`;if(S.f&&S.p==4)$('prog').lastChild.textContent='Complete';
- const e=E[S.n],d=S.n>3;$('sort').hidden=$('m1').hidden=$('b1').hidden=$('f1').hidden=d&&!msg;$('a1').hidden=!d;
+ $('prog').innerHTML=IDS.map((_,i)=>`<i class="${i<=S.p?'on':''}"></i>`).join('')+`<span>${S.p+1} of 6</span>`;if(S.f&&S.p==5)$('prog').lastChild.textContent='Complete';
+ const e=E[S.n],d=S.n>3;$('m1').hidden=$('f1').hidden=d&&!msg;$('sort').hidden=$('b1').hidden=d||!!S.w;$('a1').hidden=!d;$('fix').hidden=!Object.keys(S.m).length;$('w1').hidden=d||!S.w;$('w1').innerHTML=!d&&S.w?why(EW[S.n],S.n<3?'Next Email':'See What the AI Learned'):'';
  if(e)$('m1').innerHTML=`<small>Email ${S.n+1} of 4. From: ${e[0]}</small><b>${e[1]}</b>`;$('f1').textContent=msg;
  $('m2').innerHTML=S.k?'You’re a <mark>winner</mark>! Get a <mark>free</mark> phone':'You’re a winner! Get a free phone';net();$('c2').innerHTML=C[S.k];$('stepb').textContent=B[S.k];$('stepb').className=S.k>2?'':'main';
- $('b3').hidden=S.c==null?false:true;$('a3').hidden=S.c==null;$('h3').textContent=S.c?'You caught it':'Look again: the AI is wrong';
- const q=Q[S.q];$('cmp').hidden=$('m4').hidden=$('b4').hidden=$('f4').hidden=!q&&!msg;$('a4').hidden=!!q;if(q)$('m4').innerHTML=`<small>Statement ${S.q+1} of 4</small><b>${q[0]}</b>`;$('f4').textContent=msg;
- document.querySelectorAll('.undo').forEach(b=>b.hidden=![S.n,S.k%3,S.c!=null,S.q][S.p]);
+ $('b3').hidden=S.c==null?false:true;$('a3').hidden=S.c==null;$('h3').textContent=S.c?'You caught it':'The AI got this one wrong';$('w3').hidden=S.c!==0;$('w3').innerHTML=CW;
+ const q=Q[S.q];$('m4').hidden=$('f4').hidden=!q&&!msg;$('cmp').hidden=$('b4').hidden=!q||!!S.w;$('w4').hidden=!q||!S.w;$('w4').innerHTML=q&&S.w?why(QW[S.q],S.q<3?'Next Statement':'See Side by Side'):'';$('a4').hidden=!!q;if(q)$('m4').innerHTML=`<small>Statement ${S.q+1} of 4</small><b>${q[0]}</b>`;$('f4').textContent=msg;
+ const x=X[S.x];$('ask').hidden=$('b5').hidden=!x||!!S.w;$('m5').hidden=$('f5').hidden=!x&&!msg;$('f5').textContent=msg;
+ if(x){$('m5').innerHTML=`<small>Situation ${S.x+1} of 3</small><b>${x[0]}</b>`;$('b5').innerHTML=x[1].map((o,i)=>`<button data-x="${i}">${o}</button>`).join('')}
+ $('w5').hidden=!x||!S.w;$('w5').innerHTML=x&&S.w?why(XW[S.x],S.x<2?'Next Situation':'See My Score'):'';
+ $('a5').hidden=!!x;if(!x){const g=S.t.filter(v=>v).length,l=X.filter((_,i)=>!S.t[i]);$('a5').innerHTML=`<h2>You got ${g} of 3</h2>`+(l.length?`<p>Worth remembering:</p><ul style="gap:8px">${l.map(v=>`<li style="background:var(--bg);padding:14px">${v[4]}</li>`).join('')}</ul><p>Your score counts your first answer to each one.</p>`:'<p>You know when to use AI and when to check it.</p>')}
+ document.querySelectorAll('.undo').forEach(b=>b.hidden=![S.n||S.w,S.k%3,S.c!=null,S.q||S.w,S.x||S.w][S.p]);
  const home=$(IDS[S.p]).querySelector('.panel')||document.querySelector('main');if($('foot').parentNode!=home)home.append($('foot'));
- $('back').hidden=!S.p;$('next').hidden=!done();$('next').textContent=S.p==4&&!S.f?'Complete Exercise':NEXT[S.p];$('next').className=S.p==4&&S.f?'':'main';$('fin').hidden=!S.f}
-const page=p=>{if(p>4)S=zero();else S.p=p;msg='';draw();scrollTo(0,0);$(IDS[S.p]).querySelector('h1').focus({preventScroll:true})};
-$('b1').onclick=e=>{const l=e.target.dataset.l;if(l==null)return;const m=E[S.n];if(+l==m[2]){S.n++;msg=m[3]+(S.n<4?' Next one:':'')}else msg=m[2]?'Look again. Would you trust this one?':'Look again. Would you want to miss this one?';draw();if(S.n>3)$('a1').focus()};
+ $('back').hidden=!S.p;$('next').hidden=!done();$('next').textContent=S.p==5&&!S.f?'Complete Exercise':NEXT[S.p];$('next').className=S.p==5&&S.f?'':'main';$('fin').hidden=!S.f}
+const page=p=>{if(p>5)S=zero();else{S.p=p;S.w=0}msg='';draw();scrollTo(0,0);$(IDS[S.p]).querySelector('h1').focus({preventScroll:true})};
+$('b1').onclick=e=>{const l=e.target.dataset.l;if(l==null)return;const m=E[S.n];if(+l==m[2]){S.n++;msg=m[3]+(S.n<4?' Next one:':'')}else{S.w=1;S.m[S.n]=1;msg=''}draw();if(S.w)$('w1').focus();else if(S.n>3)$('a1').focus()};
 const step=()=>{S.k=(S.k+1)%4;if(S.k>2)S.d=1;draw();const t=$('guess').querySelector('.panel'),y=t.getBoundingClientRect();if(y.bottom>innerHeight&&y.top>12)scrollBy({top:y.top-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('stepb').onclick=$('net').onclick=step;
 $('b3').onclick=e=>{const c=e.target.dataset.c;if(c==null)return;S.c=+c;draw();$('a3').focus()};
-$('b4').onclick=e=>{const w=e.target.dataset.w;if(w==null)return;const q=Q[S.q];if(+w==q[1]){S.q++;msg=q[2]+(S.q<4?' Next one:':'')}else msg='Not quite. Try another answer.';draw();if(S.q>3)$('a4').focus()};
-document.querySelectorAll('.undo').forEach(b=>b.onclick=()=>{msg='';if(S.p==0)S.n--;else if(S.p==1)S.k--;else if(S.p==2)S.c=null;else S.q--;draw();if(b.hidden)$(IDS[S.p]).querySelector('.panel button:not(.undo)').focus({preventScroll:true})});
-$('next').onclick=()=>{if(S.p==4&&!S.f){S.f=1;draw();$('fin').focus()}else page(S.p+1)};$('back').onclick=()=>page(S.p-1);
+$('b4').onclick=e=>{const w=e.target.dataset.w;if(w==null)return;const q=Q[S.q];if(+w==q[1]){S.q++;msg=q[2]+(S.q<4?' Next one:':'')}else{S.w=1;msg=''}draw();if(S.w)$('w4').focus();else if(S.q>3)$('a4').focus()};
+const go=(k,a,m,b,z=3)=>e=>{if(!e.target.closest('button'))return;S.w=0;S[k]++;msg='';draw();if(S[k]>z)$(a).focus();else{$(b).querySelector('button').focus({preventScroll:true});$(m).scrollIntoView({block:'center'})}};
+$('w1').onclick=go('n','a1','m1','b1');$('w4').onclick=go('q','a4','m4','b4');$('w5').onclick=go('x','a5','m5','b5',2);
+$('b5').onclick=e=>{const i=e.target.dataset.x;if(i==null)return;const x=X[S.x],ok=+i==x[2];S.t[S.x]??=ok;if(ok){S.x++;msg=x[3]+(S.x<3?' Next one:':'')}else{S.w=1;msg=''}draw();if(S.w)$('w5').focus();else if(S.x>2)$('a5').focus();else{$('b5').querySelector('button').focus({preventScroll:true});$('m5').scrollIntoView({block:'center'})}};
+document.querySelectorAll('.undo').forEach(b=>b.onclick=()=>{msg='';if(S.w){S.w=0;if(S.p==0)delete S.m[S.n]}else if(S.p==0)delete S.m[--S.n];else if(S.p==1)S.k--;else if(S.p==2)S.c=null;else if(S.p==4)S.x--;else S.q--;draw();if(b.hidden)$(IDS[S.p]).querySelector('.panel button:not(.undo)').focus({preventScroll:true})});
+$('next').onclick=()=>{if(S.p==5&&!S.f){S.f=1;draw();$('fin').focus()}else page(S.p+1)};$('back').onclick=()=>page(S.p-1);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{if(d?.v==3)S=d;draw()};hot?.ready?hot.ready(start):start(hot?.data??{});
+const start=d=>{if(d?.v==5)S=d;draw()};hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>
