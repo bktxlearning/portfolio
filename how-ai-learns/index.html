@@ -12,19 +12,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Schibsted Gro
 h1,h2,p{margin:0}h1{text-transform:uppercase;font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}h2{font-size:24px;line-height:1.25}
 h1:focus,.after:focus{outline:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-main{max-width:720px;margin:auto;padding:clamp(20px,4vw,44px) max(16px,4vw) 56px}
+main{max-width:720px;margin:auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,32px) 56px}
 section{display:grid;gap:20px}[hidden]{display:none!important}
 button{font:inherit;font-weight:700;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:4px;min-height:52px;padding:10px 22px;cursor:pointer}
 .undo{margin-left:auto;background:light-dark(#e1effb,transparent)}
-#back{background:var(--bg)}main>#foot{margin-top:24px}#foot button{font-size:16px;padding-inline:16px}
-@media(max-width:560px){#foot{gap:10px}#foot #next{order:-1;flex:1 0 100%}#foot button{font-size:15px;padding-inline:12px}}
+#back{background:var(--bg)}main>#foot{margin-top:24px}#foot{flex-wrap:nowrap;gap:10px}#foot button{font-size:15px;padding-inline:12px;white-space:nowrap}
+@media(max-width:720px){#foot{flex-wrap:wrap}#foot #next{order:-1;flex:1 0 100%}}
 button.main{text-transform:uppercase;background:var(--ink);color:var(--bg)}
 .row:not(:has(>:not([hidden]))){display:none}.row{display:flex;flex-wrap:wrap;gap:12px}
 .panel{background:var(--panel);border-radius:6px;padding:clamp(18px,4vw,30px);display:grid;gap:18px}
 .do{border-top:2px solid var(--ink);padding-top:14px}
 .after{display:grid;gap:14px}
 .opts{display:grid;gap:12px}.opts button{text-align:left}
-.fb p b{display:block}.fb .main{justify-self:start}
+.fb p b{display:block}#foot.stick{position:sticky;bottom:0;background:var(--panel);padding-block:12px;margin-block:-12px}
 .mail{border:1.5px solid var(--line);border-radius:4px;padding:16px}.mail small{display:block;font-size:15px;color:var(--soft)}
 .mail b{font-size:21px;line-height:1.3}
 mark{background:none;color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
@@ -111,8 +111,9 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
 </section>
 
 <section id="recap" hidden>
- <h1 tabindex="-1">Three things to remember</h1>
- <ul><li><b>It learns from examples.</b> Poor or missing examples lead to poor answers.</li><li><b>It guesses from patterns.</b> Chatbots do this too, predicting which words come next.</li><li><b>It can be wrong and sound sure.</b> Check anything that matters.</li></ul>
+ <h1 tabindex="-1">Wrap up: when does AI need a human check?</h1>
+ <p>That was your goal. AI needs a human check when…</p>
+ <ul><li><b>…it gives no source.</b> AI can be wrong and still sound sure.</li><li><b>…the situation is new.</b> AI learns from examples, and it may not have any like yours.</li><li><b>…the decision matters.</b> AI guesses from patterns. You bring the judgment.</li></ul>
  <div class="after" id="fin" tabindex="-1" hidden><h2>✓ Exercise complete</h2><p>Nice work. You can close this page, or start over to go through it again.</p></div>
 </section>
 
@@ -121,7 +122,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}li{background:var(--
 <script>
 {
 const $=i=>document.getElementById(i),IDS=['teach','guess','catch','brain','check','recap'];
-const NEXT=['Next: See It Guess','Next: Catch a Mistake','Next: Brain vs. AI','Next: Check What You Learned','Next: Wrap Up','Start Over'];
+const NEXT=['Next: See It Guess','Next: Catch a Mistake','Next: Brain vs. AI','Next: Final Check','Next: Wrap Up','Start Over'];
 const E=[['Online store','Claim your free gift card now',1,'Yes, junk. It’s a random giveaway.'],['Your manager','Team meeting moved to 2 pm',0,'Yes, keep. You need that one.'],['Unknown sender','You are our lucky winner',1,'Yes, junk. You never entered anything.'],['A supplier','Your March invoice is attached',0,'Yes, keep. That’s real work.']];
 const Q=[['Uses lots of small, connected parts',2,'Yes, both. Brains use cells. AI uses small math steps.'],['Can learn a new animal from one or two pictures',0,'Yes, your brain. Training an AI usually takes far more.'],['Can be trained on millions of documents',1,'Yes, AI. No person could read that much.'],['Can be wrong and still sound sure',2,'Yes, both. That’s why we check each other, and AI.']];
 const EW=[
@@ -143,7 +144,7 @@ const XW=[
 ['It hasn’t seen examples like these yet','AI learns from examples, and a new product has few or none.','Mistakes that start right after something changes.','Sort those emails by hand for now, and report the pattern to whoever manages the tool.'],
 ['Let AI sort, then you decide','AI is fast at sorting, but it doesn’t know your customers or priorities like you do. Doing it all by hand works, but it uses up time you need for the decision.','Which part of the task is volume, and which part is judgment.','Let AI do the first sort, read a sample to check it, then decide what matters most.']];
 const CW='<p><b>What to look for</b>Who sent it, and whether it fits your workplace.</p><p><b>If this happens to you</b>Move the email back to your inbox and mark it as not junk.</p>';
-const why=(w,b)=>`<h2>${w[0]}</h2><p><b>Why</b>${w[1]}</p><p><b>What to look for</b>${w[2]}</p><p><b>If this happens to you</b>${w[3]}</p><button class="main">${b}</button>`;
+const why=w=>`<h2>${w[0]}</h2><p><b>Why</b>${w[1]}</p><p><b>What to look for</b>${w[2]}</p><p><b>If this happens to you</b>${w[3]}</p>`;
 const C=['Nothing has happened yet. Select the button to start.','<strong>1. Find clues.</strong> It picks out words it has seen before: “winner” and “free.”','<strong>2. Compare.</strong> The clues pass through the middle of the network. The links to junk light up, because those words were in your junk pile.','<strong>3. Guess.</strong> The junk side is strongest, so it answers <strong>Junk</strong>. This time it’s right.'];
 const B=['Select for Step 1/3','Select for Step 2/3','Select for Step 3/3','Watch It Again'];
 const zero=()=>({v:5,p:0,n:0,k:0,c:null,q:0,w:0,m:{},x:0,t:[]});let S=zero(),msg='';
@@ -158,29 +159,29 @@ function net(){const k=S.k,w=['winner','free','meeting'],Y=[40,105,170],A=[70,14
  $('net').innerHTML=o.join('')}
 function draw(){IDS.forEach((d,i)=>$(d).hidden=i!=S.p);
  $('prog').innerHTML=IDS.map((_,i)=>`<i class="${i<=S.p?'on':''}"></i>`).join('')+`<span>${S.p+1} of 6</span>`;if(S.f&&S.p==5)$('prog').lastChild.textContent='Complete';
- const e=E[S.n],d=S.n>3;$('m1').hidden=$('f1').hidden=d&&!msg;$('sort').hidden=$('b1').hidden=d||!!S.w;$('a1').hidden=!d;$('fix').hidden=!Object.keys(S.m).length;$('w1').hidden=d||!S.w;$('w1').innerHTML=!d&&S.w?why(EW[S.n],S.n<3?'Next Email':'See What the AI Learned'):'';
+ const e=E[S.n],d=S.n>3;$('m1').hidden=$('f1').hidden=d&&!msg;$('sort').hidden=$('b1').hidden=d||!!S.w;$('a1').hidden=!d;$('fix').hidden=!Object.keys(S.m).length;$('w1').hidden=d||!S.w;$('w1').innerHTML=!d&&S.w?why(EW[S.n]):'';
  if(e)$('m1').innerHTML=`<small>Email ${S.n+1} of 4. From: ${e[0]}</small><b>${e[1]}</b>`;$('f1').textContent=msg;
  $('m2').innerHTML=S.k?'You’re a <mark>winner</mark>! Get a <mark>free</mark> phone':'You’re a winner! Get a free phone';net();$('c2').innerHTML=C[S.k];$('stepb').textContent=B[S.k];$('stepb').className=S.k>2?'':'main';
  $('b3').hidden=S.c==null?false:true;$('a3').hidden=S.c==null;$('h3').textContent=S.c?'You caught it':'The AI got this one wrong';$('w3').hidden=S.c!==0;$('w3').innerHTML=CW;
- const q=Q[S.q];$('m4').hidden=$('f4').hidden=!q&&!msg;$('cmp').hidden=$('b4').hidden=!q||!!S.w;$('w4').hidden=!q||!S.w;$('w4').innerHTML=q&&S.w?why(QW[S.q],S.q<3?'Next Statement':'See Side by Side'):'';$('a4').hidden=!!q;if(q)$('m4').innerHTML=`<small>Statement ${S.q+1} of 4</small><b>${q[0]}</b>`;$('f4').textContent=msg;
- const x=X[S.x];$('ask').hidden=$('b5').hidden=!x||!!S.w;$('m5').hidden=$('f5').hidden=!x&&!msg;$('f5').textContent=msg;
+ const q=Q[S.q];$('m4').hidden=$('f4').hidden=!q&&!msg;$('cmp').hidden=$('b4').hidden=!q||!!S.w;$('w4').hidden=!q||!S.w;$('w4').innerHTML=q&&S.w?why(QW[S.q]):'';$('a4').hidden=!!q;if(q)$('m4').innerHTML=`<small>Statement ${S.q+1} of 4</small><b>${q[0]}</b>`;$('f4').textContent=msg;
+ const x=X[S.x];$('ask').hidden=$('b5').hidden=!x||!!S.w;$('m5').hidden=$('f5').hidden=!x;$('f5').textContent=msg;
  if(x){$('m5').innerHTML=`<small>Situation ${S.x+1} of 3</small><b>${x[0]}</b>`;$('b5').innerHTML=x[1].map((o,i)=>`<button data-x="${i}">${o}</button>`).join('')}
- $('w5').hidden=!x||!S.w;$('w5').innerHTML=x&&S.w?why(XW[S.x],S.x<2?'Next Situation':'See My Score'):'';
- $('a5').hidden=!!x;if(!x){const g=S.t.filter(v=>v).length,l=X.filter((_,i)=>!S.t[i]);$('a5').innerHTML=`<h2>You got ${g} of 3</h2>`+(l.length?`<p>Worth remembering:</p><ul style="gap:8px">${l.map(v=>`<li style="background:var(--bg);padding:14px">${v[4]}</li>`).join('')}</ul><p>Your score counts your first answer to each one.</p>`:'<p>You know when to use AI and when to check it.</p>')}
+ $('w5').hidden=!x||!S.w;$('w5').innerHTML=x&&S.w?why(XW[S.x]):'';
+ $('a5').hidden=!!x;if(!x){const g=S.t.filter(v=>v).length,l=X.filter((_,i)=>!S.t[i]);$('a5').innerHTML=(msg?`<p>${msg}</p>`:'')+`<h2>You got ${g} of 3</h2>`+(l.length?`<p>Worth remembering:</p><ul style="gap:8px">${l.map(v=>`<li style="background:var(--bg);padding:14px">${v[4]}</li>`).join('')}</ul><p>Your score counts your first answer to each one.</p>`:'<p>You know when to use AI and when to check it.</p>')}
  document.querySelectorAll('.undo').forEach(b=>b.hidden=![S.n||S.w,S.k%3,S.c!=null,S.q||S.w,S.x||S.w][S.p]);
  const home=$(IDS[S.p]).querySelector('.panel')||document.querySelector('main');if($('foot').parentNode!=home)home.append($('foot'));
- $('back').hidden=!S.p;$('next').hidden=!done();$('next').textContent=S.p==5&&!S.f?'Complete Exercise':NEXT[S.p];$('next').className=S.p==5&&S.f?'':'main';$('fin').hidden=!S.f}
+ $('back').hidden=!S.p;$('next').hidden=!done()&&!S.w;$('foot').classList.toggle('stick',S.p<5&&(!!S.w||!!done()));const lab=S.w?[S.n<3?'Next Email':'Next: What the AI Learned',,,S.q<3?'Next Statement':'Next: See Side by Side',S.x<2?'Next Situation':'Next: See My Score'][S.p]:S.p==5&&!S.f?'Complete Exercise':NEXT[S.p];$('next').innerHTML=lab.replace(/^Next(.+)/,'Next<span>$1</span>');$('next').className=S.p==5&&S.f?'':'main';$('fin').hidden=!S.f}
 const page=p=>{if(p>5)S=zero();else{S.p=p;S.w=0}msg='';draw();scrollTo(0,0);$(IDS[S.p]).querySelector('h1').focus({preventScroll:true})};
 $('b1').onclick=e=>{const l=e.target.dataset.l;if(l==null)return;const m=E[S.n];if(+l==m[2]){S.n++;msg=m[3]+(S.n<4?' Next one:':'')}else{S.w=1;S.m[S.n]=1;msg=''}draw();if(S.w)$('w1').focus();else if(S.n>3)$('a1').focus()};
 const step=()=>{S.k=(S.k+1)%4;if(S.k>2)S.d=1;draw();const t=$('guess').querySelector('.panel'),y=t.getBoundingClientRect();if(y.bottom>innerHeight&&y.top>12)scrollBy({top:y.top-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('stepb').onclick=$('net').onclick=step;
 $('b3').onclick=e=>{const c=e.target.dataset.c;if(c==null)return;S.c=+c;draw();$('a3').focus()};
 $('b4').onclick=e=>{const w=e.target.dataset.w;if(w==null)return;const q=Q[S.q];if(+w==q[1]){S.q++;msg=q[2]+(S.q<4?' Next one:':'')}else{S.w=1;msg=''}draw();if(S.w)$('w4').focus();else if(S.q>3)$('a4').focus()};
-const go=(k,a,m,b,z=3)=>e=>{if(!e.target.closest('button'))return;S.w=0;S[k]++;msg='';draw();if(S[k]>z)$(a).focus();else{$(b).querySelector('button').focus({preventScroll:true});$(m).scrollIntoView({block:'center'})}};
-$('w1').onclick=go('n','a1','m1','b1');$('w4').onclick=go('q','a4','m4','b4');$('w5').onclick=go('x','a5','m5','b5',2);
-$('b5').onclick=e=>{const i=e.target.dataset.x;if(i==null)return;const x=X[S.x],ok=+i==x[2];S.t[S.x]??=ok;if(ok){S.x++;msg=x[3]+(S.x<3?' Next one:':'')}else{S.w=1;msg=''}draw();if(S.w)$('w5').focus();else if(S.x>2)$('a5').focus();else{$('b5').querySelector('button').focus({preventScroll:true});$('m5').scrollIntoView({block:'center'})}};
+const go=(k,a,m,b,z=3)=>()=>{S.w=0;S[k]++;msg='';draw();if(S[k]>z){$(a).focus({preventScroll:true});$(a).closest('.panel').scrollIntoView({block:'start'})}else{$(b).querySelector('button').focus({preventScroll:true});$(m).scrollIntoView({block:'center'})}};
+const ON={0:go('n','a1','m1','b1'),3:go('q','a4','m4','b4'),4:go('x','a5','m5','b5',2)};
+$('b5').onclick=e=>{const i=e.target.dataset.x;if(i==null)return;const x=X[S.x],ok=+i==x[2];S.t[S.x]??=ok;if(ok){S.x++;msg=x[3]+(S.x<3?' Next one:':'')}else{S.w=1;msg=''}draw();if(S.w)$('w5').focus();else if(S.x>2){$('a5').focus({preventScroll:true});scrollTo(0,0)}else{$('b5').querySelector('button').focus({preventScroll:true});$('m5').scrollIntoView({block:'center'})}};
 document.querySelectorAll('.undo').forEach(b=>b.onclick=()=>{msg='';if(S.w){S.w=0;if(S.p==0)delete S.m[S.n]}else if(S.p==0)delete S.m[--S.n];else if(S.p==1)S.k--;else if(S.p==2)S.c=null;else if(S.p==4)S.x--;else S.q--;draw();if(b.hidden)$(IDS[S.p]).querySelector('.panel button:not(.undo)').focus({preventScroll:true})});
-$('next').onclick=()=>{if(S.p==5&&!S.f){S.f=1;draw();$('fin').focus()}else page(S.p+1)};$('back').onclick=()=>page(S.p-1);
+$('next').onclick=()=>{if(S.w)ON[S.p]();else if(S.p==5&&!S.f){S.f=1;draw();$('fin').focus()}else page(S.p+1)};$('back').onclick=()=>page(S.p-1);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{if(d?.v==5)S=d;draw()};hot?.ready?hot.ready(start):start(hot?.data??{});
 }
